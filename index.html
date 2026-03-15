@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شجرة الوقاية - نموذج أولي</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap');
+
+:root {
+  --primary: #0D9488;
+  --primary-dark: #0F766E;
+  --primary-light: #CCFBF1;
+  --accent: #F59E0B;
+  --danger: #EF4444;
+  --danger-light: #FEE2E2;
+  --warning: #F97316;
+  --warning-light: #FFF7ED;
+  --success: #10B981;
+  --success-light: #D1FAE5;
+  --bg: #F0FDFA;
+  --card: #FFFFFF;
+  --text: #1E293B;
+  --text-light: #64748B;
+  --border: #E2E8F0;
+  --shadow: 0 4px 24px rgba(13,148,136,0.10);
+  --radius: 16px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* === NAV === */
+.top-nav {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,.15);
+}
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+}
+.nav-brand svg { width: 36px; height: 36px; }
+.nav-links { display: flex; gap: 4px; }
+.nav-links button {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,.75);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: .2s;
+}
+.nav-links button:hover, .nav-links button.active {
+  background: rgba(255,255,255,.15);
+  color: #fff;
+}
+.nav-user {
+  display: flex; align-items: center; gap: 10px; color: #fff;
+}
+.avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 15px; color: #fff;
+}
+
+/* === PAGES === */
+.page { display: none; animation: fadeUp .4s ease; }
+.page.active { display: block; }
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(16px); }
+  to { opacity:1; transform: translateY(0); }
+}
+
+/* === HERO === */
+.hero {
+  background: linear-gradient(160deg, #0F766E 0%, #0D9488 40%, #14B8A6 100%);
+  padding: 64px 32px 48px;
+  text-align: center;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -120px; left: -120px;
+  width: 400px; height: 400px;
+  background: rgba(255,255,255,.05);
+  border-radius: 50%;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; right: -80px;
+  width: 300px; height: 300px;
+  background: rgba(255,255,255,.04);
+  border-radius: 50%;
+}
+.hero h1 { font-size: 42px; font-weight: 900; margin-bottom: 12px; position: relative; z-index: 1; }
+.hero p { font-size: 18px; opacity: .9; max-width: 640px; margin: 0 auto 28px; position: relative; z-index:1; line-height: 1.8; }
+.hero-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent);
+  color: #fff; border: none;
+  padding: 14px 36px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  transition: .25s;
+  box-shadow: 0 4px 16px rgba(245,158,11,.35);
+}
+.hero-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(245,158,11,.45); }
+
+/* === STATS BAR === */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 32px;
+  max-width: 1100px;
+  margin: -40px auto 0;
+  position: relative;
+  z-index: 2;
+}
+.stat-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: .25s;
+}
+.stat-card:hover { transform: translateY(-4px); }
+.stat-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 12px;
+  font-size: 24px;
+}
+.stat-card h3 { font-size: 28px; font-weight: 800; }
+.stat-card p { font-size: 13px; color: var(--text-light); margin-top: 4px; }
+
+/* === SECTIONS === */
+.section { padding: 40px 32px; max-width: 1100px; margin: 0 auto; }
+.section-title {
+  font-size: 26px; font-weight: 800; margin-bottom: 24px;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-title span { color: var(--primary); }
+
+/* === CARDS GRID === */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+.feature-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  border-right: 4px solid var(--primary);
+  transition: .25s;
+  cursor: pointer;
+}
+.feature-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(13,148,136,.15); }
+.feature-card h4 { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: var(--primary-dark); }
+.feature-card p { font-size: 14px; color: var(--text-light); line-height: 1.7; }
+
+/* === FORM STYLES === */
+.form-container {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 36px;
+  box-shadow: var(--shadow);
+  max-width: 800px;
+  margin: 0 auto;
+}
+.form-group { margin-bottom: 20px; }
+.form-group label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+.form-group input, .form-group select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 15px;
+  transition: .2s;
+  background: #FAFFFE;
+}
+.form-group input:focus, .form-group select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(13,148,136,.12);
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .25s;
+  width: 100%;
+}
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-secondary {
+  background: transparent;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+.btn-secondary:hover { background: var(--primary-light); }
+
+/* === FAMILY TREE === */
+.tree-container {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  min-height: 400px;
+  position: relative;
+}
+.tree-svg { width: 100%; max-width: 700px; margin: 0 auto; }
+.tree-node {
+  cursor: pointer;
+  transition: .2s;
+}
+.tree-node:hover { filter: brightness(1.1); }
+
+/* === RISK RESULT === */
+.risk-result {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 36px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.risk-circle {
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  font-weight: 900;
+  color: #fff;
+  position: relative;
+}
+.risk-circle::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 3px dashed rgba(255,255,255,.3);
+}
+.risk-label { font-size: 15px; font-weight: 600; opacity: .9; }
+
+.risk-bars { margin-top: 28px; text-align: right; }
+.risk-bar-item { margin-bottom: 16px; }
+.risk-bar-item label { font-size: 14px; font-weight: 600; margin-bottom: 6px; display: block; }
+.risk-bar-track {
+  width: 100%; height: 12px;
+  background: #E2E8F0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.risk-bar-fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 1.5s ease;
+}
+/* === ALERTS === */
+.alert-item {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.05);
+  transition: .2s;
+}
+.alert-item:hover { box-shadow: 0 4px 16px rgba(0,0,0,.1); }
+.alert-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+}
+.alert-content { flex: 1; }
+.alert-content h5 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.alert-content p { font-size: 13px; color: var(--text-light); }
+.alert-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* === DASHBOARD === */
+.dash-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+.dash-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+.dash-card h4 { font-size: 17px; font-weight: 700; margin-bottom: 16px; color: var(--primary-dark); }
+.chart-placeholder {
+  width: 100%; height: 220px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* === FAMILY MEMBER CARDS === */
+.member-card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.05);
+}
+.member-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.member-info { flex: 1; }
+.member-info h5 { font-size: 14px; font-weight: 700; }
+.member-info p { font-size: 12px; color: var(--text-light); }
+
+/* === FOOTER === */
+.footer {
+  background: var(--primary-dark);
+  color: rgba(255,255,255,.7);
+  text-align: center;
+  padding: 24px;
+  font-size: 13px;
+  margin-top: 40px;
+}
+.footer strong { color: #fff; }
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .stats-bar { grid-template-columns: 1fr 1fr; }
+  .dash-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 28px; }
+  .nav-links { display: none; }
+}
+
+/* === STEP INDICATOR === */
+.steps-indicator {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.step-dot {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700;
+  background: #E2E8F0;
+  color: var(--text-light);
+  transition: .3s;
+}
+.step-dot.active { background: var(--primary); color: #fff; }
+.step-dot.done { background: var(--success); color: #fff; }
+.step-line {
+  width: 40px; height: 2px;
+  background: #E2E8F0;
+  align-self: center;
+}
+.step-line.done { background: var(--success); }
+
+/* === MODAL === */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.5);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+}
+.modal-overlay.show { display: flex; }
+.modal {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 36px;
+  max-width: 500px;
+  width: 90%;
+  animation: fadeUp .3s ease;
+}
+.modal h3 { font-size: 20px; font-weight: 800; margin-bottom: 16px; color: var(--primary-dark); }
+
+/* TAGS */
+.tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 2px;
+}
+
+/* Canvas for charts */
+canvas { max-width: 100%; }
+</style>
+</head>
+<body>
+<!-- === TOP NAV === -->
+<nav class="top-nav">
+  <div class="nav-brand">
+    <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" fill="rgba(255,255,255,.15)"/><path d="M20 8 C20 8 12 14 12 22 C12 26.4 15.6 30 20 30 C24.4 30 28 26.4 28 22 C28 14 20 8 20 8Z" fill="#fff"/><circle cx="20" cy="20" r="3" fill="#0D9488"/><line x1="20" y1="23" x2="20" y2="30" stroke="#0D9488" stroke-width="2"/><line x1="16" y1="26" x2="20" y2="22" stroke="#0D9488" stroke-width="1.5"/><line x1="24" y1="26" x2="20" y2="22" stroke="#0D9488" stroke-width="1.5"/></svg>
+    شجرة الوقاية
+  </div>
+  <div class="nav-links">
+    <button class="active" onclick="showPage('home')">الرئيسية</button>
+    <button onclick="showPage('input')">إدخال البيانات</button>
+    <button onclick="showPage('tree')">شجرة العائلة</button>
+    <button onclick="showPage('results')">نتائج التحليل</button>
+    <button onclick="showPage('alerts')">التنبيهات</button>
+    <button onclick="showPage('dashboard')">لوحة المعلومات</button>
+    <button onclick="showPage('agents')">الوكلاء الأذكياء</button>
+  </div>
+  <div class="nav-user">
+    <span style="font-size:14px;font-weight:600">سمية البرادعي</span>
+    <div class="avatar">س</div>
+  </div>
+</nav>
+
+<!-- ==================== PAGE: HOME ==================== -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <h1>شجرة الوقاية</h1>
+    <p>منصة ذكية لتحليل مخاطر السرطانات الوراثية في المملكة العربية السعودية<br>باستخدام الذكاء الاصطناعي والبيانات المحلية</p>
+    <button class="hero-btn" onclick="showPage('input')">
+      ابدأ التقييم الآن
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+    </button>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#DBEAFE;color:#2563EB">🏥</div>
+      <h3>3</h3>
+      <p>أنواع سرطان مستهدفة</p>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#FEF3C7;color:#D97706">🤖</div>
+      <h3>7</h3>
+      <p>وكلاء ذكاء اصطناعي</p>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#D1FAE5;color:#059669">📊</div>
+      <h3>5+</h3>
+      <p>مصادر بيانات سعودية</p>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#FCE7F3;color:#DB2777">👨‍👩‍👧‍👦</div>
+      <h3>∞</h3>
+      <p>عائلات مستفيدة</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title"><span>🏥</span> السرطانات الوراثية المستهدفة</h2>
+    <div class="cards-grid">
+      <div class="feature-card">
+        <h4>سرطان الثدي العائلي</h4>
+        <p>الأكثر شيوعاً بين النساء السعوديات مع ارتفاع ملحوظ في الطفرات الجينية BRCA1 وBRCA2</p>
+        <div style="margin-top:12px">
+          <span class="tag" style="background:#FCE7F3;color:#DB2777">BRCA1</span>
+          <span class="tag" style="background:#FCE7F3;color:#DB2777">BRCA2</span>
+          <span class="tag" style="background:#FEF3C7;color:#D97706">ماموغرام</span>
+        </div>
+      </div>
+      <div class="feature-card">
+        <h4>سرطان القولون الوراثي</h4>
+        <p>متلازمة لينش - نسبة متزايدة في المملكة خاصة في الفئات العمرية الشابة</p>
+        <div style="margin-top:12px">
+          <span class="tag" style="background:#DBEAFE;color:#2563EB">Lynch</span>
+          <span class="tag" style="background:#FEF3C7;color:#D97706">منظار قولون</span>
+        </div>
+      </div>
+      <div class="feature-card">
+        <h4>سرطان الغدة الدرقية العائلي</h4>
+        <p>معدلات أعلى من المتوسط العالمي في المملكة مع أنماط عائلية واضحة</p>
+        <div style="margin-top:12px">
+          <span class="tag" style="background:#D1FAE5;color:#059669">Thyroid</span>
+          <span class="tag" style="background:#FEF3C7;color:#D97706">فحص الغدة</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title"><span>⚙️</span> مكونات النظام الأساسية</h2>
+    <div class="cards-grid">
+      <div class="feature-card" style="border-right-color:#2563EB">
+        <h4>🔬 محرك تحليل المخاطر الوراثية</h4>
+        <p>خوارزميات ذكاء اصطناعي مدربة على البيانات السعودية من السجل السعودي للأورام وإحصائيات GASTAT</p>
+      </div>
+      <div class="feature-card" style="border-right-color:#D97706">
+        <h4>🔔 نظام التوصيات والتنبيهات</h4>
+        <p>توصيات فحص مبكر مخصصة وتنبيهات ذكية متكاملة مع بروتوكولات وزارة الصحة</p>
+      </div>
+      <div class="feature-card" style="border-right-color:#059669">
+        <h4>📊 لوحة المعلومات والتقارير</h4>
+        <p>عرض مرئي لشجرة العائلة المرضية مع إحصائيات مبنية على البيانات الوطنية</p>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ==================== PAGE: INPUT ==================== -->
+<div id="page-input" class="page">
+  <div class="section">
+    <h2 class="section-title"><span>📝</span> إدخال البيانات الشخصية والعائلية</h2>
+
+    <div class="steps-indicator">
+      <div class="step-dot active" id="sdot1">1</div>
+      <div class="step-line" id="sline1"></div>
+      <div class="step-dot" id="sdot2">2</div>
+      <div class="step-line" id="sline2"></div>
+      <div class="step-dot" id="sdot3">3</div>
+    </div>
+
+    <!-- Step 1: Personal -->
+    <div class="form-container" id="step1">
+      <h3 style="font-size:20px;font-weight:700;margin-bottom:20px;color:var(--primary-dark)">المرحلة 1: البيانات الشخصية</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>الاسم الكامل</label>
+          <input type="text" placeholder="أدخل الاسم الكامل" value="نورة أحمد العتيبي">
+        </div>
+        <div class="form-group">
+          <label>الجنس</label>
+          <select><option>أنثى</option><option>ذكر</option></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>تاريخ الميلاد</label>
+          <input type="date" value="1985-03-15">
+        </div>
+        <div class="form-group">
+          <label>المنطقة</label>
+          <select>
+            <option>الرياض</option><option>مكة المكرمة</option><option>المدينة المنورة</option>
+            <option selected>المنطقة الغربية</option><option>المنطقة الشرقية</option><option>عسير</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>هل لديك تاريخ شخصي بالإصابة بالسرطان؟</label>
+        <select><option>لا</option><option>نعم</option></select>
+      </div>
+      <button class="btn-primary" onclick="goStep(2)">التالي ← التاريخ العائلي</button>
+    </div>
+
+    <!-- Step 2: Family History -->
+    <div class="form-container" id="step2" style="display:none">
+      <h3 style="font-size:20px;font-weight:700;margin-bottom:20px;color:var(--primary-dark)">المرحلة 2: التاريخ المرضي العائلي</h3>
+
+      <div style="background:var(--primary-light);padding:16px;border-radius:10px;margin-bottom:20px;font-size:14px;line-height:1.7">
+        أدخل معلومات أفراد العائلة المصابين بالسرطان. كلما كانت المعلومات أكثر دقة، كان التحليل أفضل.
+      </div>
+
+      <div id="family-members">
+        <div class="member-card" style="border-right:3px solid var(--danger)">
+          <div class="member-avatar" style="background:#FCE7F3;color:#DB2777">👩</div>
+          <div class="member-info">
+            <h5>الأم - سرطان الثدي</h5>
+            <p>عمر التشخيص: 45 سنة | درجة القرابة: أولى</p>
+          </div>
+          <span class="tag" style="background:var(--danger-light);color:var(--danger)">خطورة عالية</span>
+        </div>
+        <div class="member-card" style="border-right:3px solid var(--warning)">
+          <div class="member-avatar" style="background:#FEF3C7;color:#D97706">👩</div>
+          <div class="member-info">
+            <h5>خالة - سرطان الثدي</h5>
+            <p>عمر التشخيص: 52 سنة | درجة القرابة: ثانية</p>
+          </div>
+          <span class="tag" style="background:var(--warning-light);color:var(--warning)">خطورة متوسطة</span>
+        </div>
+        <div class="member-card" style="border-right:3px solid var(--warning)">
+          <div class="member-avatar" style="background:#DBEAFE;color:#2563EB">👴</div>
+          <div class="member-info">
+            <h5>الجد (أب) - سرطان القولون</h5>
+            <p>عمر التشخيص: 60 سنة | درجة القرابة: ثانية</p>
+          </div>
+          <span class="tag" style="background:var(--warning-light);color:var(--warning)">خطورة متوسطة</span>
+        </div>
+      </div>
+
+      <button class="btn-secondary" style="margin:16px 0" onclick="addMember()">+ إضافة فرد عائلة</button>
+      <br>
+      <div style="display:flex;gap:12px;margin-top:8px">
+        <button class="btn-secondary" onclick="goStep(1)">→ السابق</button>
+        <button class="btn-primary" style="flex:1" onclick="goStep(3)">التالي ← تأكيد البيانات</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Confirm -->
+    <div class="form-container" id="step3" style="display:none">
+      <h3 style="font-size:20px;font-weight:700;margin-bottom:20px;color:var(--primary-dark)">المرحلة 3: تأكيد وبدء التحليل</h3>
+      <div style="background:#F0FDFA;padding:20px;border-radius:12px;border:2px solid var(--primary);margin-bottom:20px">
+        <p style="font-size:15px;line-height:1.8"><strong>الاسم:</strong> نورة أحمد العتيبي | <strong>العمر:</strong> 41 سنة | <strong>المنطقة:</strong> المنطقة الغربية</p>
+        <p style="font-size:15px;line-height:1.8;margin-top:8px"><strong>عدد أفراد العائلة المسجلين:</strong> 3 أفراد مصابين</p>
+        <p style="font-size:15px;line-height:1.8;margin-top:8px"><strong>أنواع السرطان المسجلة:</strong> سرطان الثدي (2 حالات) | سرطان القولون (1 حالة)</p>
+      </div>
+      <div style="display:flex;gap:12px">
+        <button class="btn-secondary" onclick="goStep(2)">→ تعديل البيانات</button>
+        <button class="btn-primary" style="flex:1;background:var(--accent)" onclick="runAnalysis()">
+          🤖 بدء التحليل بالذكاء الاصطناعي
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ==================== PAGE: TREE ==================== -->
+<div id="page-tree" class="page">
+  <div class="section">
+    <h2 class="section-title"><span>🌳</span> شجرة العائلة المرضية الرقمية</h2>
+    <div class="tree-container">
+      <svg class="tree-svg" viewBox="0 0 700 480">
+        <!-- Generation 1 - Grandparents -->
+        <text x="350" y="22" text-anchor="middle" fill="#64748B" font-size="13" font-weight="600" font-family="Cairo">الجيل الأول - الأجداد</text>
+
+        <!-- Grandpa Paternal -->
+        <rect x="520" y="40" width="100" height="60" rx="10" fill="#FEE2E2" stroke="#EF4444" stroke-width="2"/>
+        <text x="570" y="65" text-anchor="middle" fill="#1E293B" font-size="11" font-weight="700" font-family="Cairo">الجد (أب)</text>
+        <text x="570" y="82" text-anchor="middle" fill="#EF4444" font-size="10" font-weight="600" font-family="Cairo">سرطان القولون ⚠️</text>
+
+        <!-- Grandma Paternal -->
+        <rect x="380" y="40" width="100" height="60" rx="10" fill="#D1FAE5" stroke="#10B981" stroke-width="2"/>
+        <text x="430" y="65" text-anchor="middle" fill="#1E293B" font-size="11" font-weight="700" font-family="Cairo">الجدة (أب)</text>
+        <text x="430" y="82" text-anchor="middle" fill="#10B981" font-size="10" font-weight="600" font-family="Cairo">سليمة ✓</text>
+
+        <!-- Grandpa Maternal -->
+        <rect x="200" y="40" width="100" height="60" rx="10" fill="#D1FAE5" stroke="#10B981" stroke-width="2"/>
+        <text x="250" y="65" text-anchor="middle" fill="#1E293B" font-size="11" font-weight="700" font-family="Cairo">الجد (أم)</text>
+        <text x="250" y="82" text-anchor="middle" fill="#10B981" font-size="10" font-weight="600" font-family="Cairo">سليم ✓</text>
+
+        <!-- Grandma Maternal -->
+        <rect x="60" y="40" width="100" height="60" rx="10" fill="#D1FAE5" stroke="#10B981" stroke-width="2"/>
+        <text x="110" y="65" text-anchor="middle" fill="#1E293B" font-size="11" font-weight="700" font-family="Cairo">الجدة (أم)</text>
+        <text x="110" y="82" text-anchor="middle" fill="#10B981" font-size="10" font-weight="600" font-family="Cairo">سليمة ✓</text>
+
+        <!-- Lines Gen1 to Gen2 -->
+        <line x1="500" y1="100" x2="500" y2="140" stroke="#CBD5E1" stroke-width="2"/>
+        <line x1="180" y1="100" x2="180" y2="140" stroke="#CBD5E1" stroke-width="2"/>
+
+        <!-- Generation 2 - Parents -->
+        <text x="350" y="152" text-anchor="middle" fill="#64748B" font-size="13" font-weight="600" font-family="Cairo">الجيل الثاني - الوالدان</text>
+
+        <!-- Father -->
+        <rect x="450" y="165" width="100" height="60" rx="10" fill="#D1FAE5" stroke="#10B981" stroke-width="2"/>
+        <text x="500" y="190" text-anchor="middle" fill="#1E293B" font-size="11" font-weight="700" font-family="Cairo">الأب</text>
+        <text x="500" y="207" text-anchor="middle" fill="#10B981" font-size="10" font-weight="600" font-family="Cairo">سليم ✓</text>
+
+        <!-- Mother -->
+        <rect x="250" y="165" width="100" height="60" rx="10" fill="#FEE2E2" stroke="#EF4444" stroke-width="2"/>
+        <text x="300" y="190" text-anchor="middle" fill="#1E293B" font-size="11" font-weight="700" font-family="Cairo">الأم</text>
+        <text x="300" y="207" text-anchor="middle" fill="#EF4444" font-size="10" font-weight="600" font-family="Cairo">سرطان الثدي (45) ⚠️</text>
+
+        <!-- Aunt -->
+        <rect x="80" y="165" width="100" height="60" rx="10" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+        <text x="130" y="190" text-anchor="middle" fill="#1E293B" font-size="11" font-weight="700" font-family="Cairo">الخالة</text>
+        <text x="130" y="207" text-anchor="middle" fill="#D97706" font-size="10" font-weight="600" font-family="Cairo">سرطان الثدي (52) ⚠️</text>
+
+        <!-- Marriage line -->
+        <line x1="350" y1="195" x2="450" y2="195" stroke="#CBD5E1" stroke-width="2"/>
+        <line x1="180" y1="195" x2="250" y2="195" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4"/>
+
+        <!-- Line Gen2 to Gen3 -->
+        <line x1="375" y1="225" x2="375" y2="280" stroke="#CBD5E1" stroke-width="2"/>
+
+        <!-- Generation 3 - Current -->
+        <text x="350" y="292" text-anchor="middle" fill="#64748B" font-size="13" font-weight="600" font-family="Cairo">الجيل الثالث - المستخدم</text>
+
+        <!-- User (highlighted) -->
+        <rect x="295" y="305" width="160" height="70" rx="14" fill="var(--primary)" stroke="var(--accent)" stroke-width="3"/>
+        <text x="375" y="332" text-anchor="middle" fill="#fff" font-size="13" font-weight="800" font-family="Cairo">⭐ نورة (أنت)</text>
+        <text x="375" y="352" text-anchor="middle" fill="rgba(255,255,255,.85)" font-size="11" font-weight="600" font-family="Cairo">41 سنة - قيد التقييم</text>
+
+        <!-- Siblings -->
+        <rect x="110" y="310" width="110" height="55" rx="10" fill="#FFF7ED" stroke="#F97316" stroke-width="1.5"/>
+        <text x="165" y="333" text-anchor="middle" fill="#1E293B" font-size="11" font-weight="700" font-family="Cairo">الأخت سارة</text>
+        <text x="165" y="350" text-anchor="middle" fill="#F97316" font-size="10" font-weight="600" font-family="Cairo">38 سنة - يُنصح بفحص</text>
+
+        <rect x="510" y="310" width="110" height="55" rx="10" fill="#D1FAE5" stroke="#10B981" stroke-width="1.5"/>
+        <text x="565" y="333" text-anchor="middle" fill="#1E293B" font-size="11" font-weight="700" font-family="Cairo">الأخ خالد</text>
+        <text x="565" y="350" text-anchor="middle" fill="#10B981" font-size="10" font-weight="600" font-family="Cairo">35 سنة - خطر منخفض</text>
+
+        <line x1="165" y1="310" x2="165" y2="280" stroke="#CBD5E1" stroke-width="1.5"/>
+        <line x1="165" y1="280" x2="565" y2="280" stroke="#CBD5E1" stroke-width="1.5"/>
+        <line x1="565" y1="280" x2="565" y2="310" stroke="#CBD5E1" stroke-width="1.5"/>
+        <line x1="375" y1="280" x2="375" y2="305" stroke="#CBD5E1" stroke-width="2"/>
+
+        <!-- Legend -->
+        <rect x="200" y="410" width="16" height="16" rx="3" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.5"/>
+        <text x="190" y="423" text-anchor="end" fill="#64748B" font-size="11" font-family="Cairo">مصاب بالسرطان</text>
+        <rect x="340" y="410" width="16" height="16" rx="3" fill="#D1FAE5" stroke="#10B981" stroke-width="1.5"/>
+        <text x="330" y="423" text-anchor="end" fill="#64748B" font-size="11" font-family="Cairo">سليم</text>
+        <rect x="480" y="410" width="16" height="16" rx="3" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+        <text x="470" y="423" text-anchor="end" fill="#64748B" font-size="11" font-family="Cairo">يحتاج متابعة</text>
+      </svg>
+    </div>
+  </div>
+</div>
+<!-- ==================== PAGE: RESULTS ==================== -->
+<div id="page-results" class="page">
+  <div class="section">
+    <h2 class="section-title"><span>📊</span> نتائج تحليل المخاطر الوراثية</h2>
+
+    <div class="risk-result" style="margin-bottom:24px">
+      <div class="risk-circle" style="background: linear-gradient(135deg, #EF4444, #DC2626);">
+        72%
+        <div class="risk-label">خطورة عالية</div>
+      </div>
+      <h3 style="font-size:22px;font-weight:800;margin-bottom:8px">درجة الخطورة الإجمالية</h3>
+      <p style="color:var(--text-light);font-size:15px;max-width:500px;margin:0 auto;line-height:1.7">بناءً على التاريخ العائلي والبيانات المحلية، يُنصح بمراجعة استشاري الوراثة وبدء برنامج فحص مبكر</p>
+    </div>
+
+    <div class="cards-grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="dash-card">
+        <h4 style="color:#DB2777">سرطان الثدي العائلي</h4>
+        <div class="risk-bars">
+          <div class="risk-bar-item">
+            <label>درجة الخطورة: <strong style="color:#EF4444">85%</strong></label>
+            <div class="risk-bar-track"><div class="risk-bar-fill" style="width:85%;background:linear-gradient(90deg,#F87171,#EF4444)"></div></div>
+          </div>
+          <p style="font-size:13px;color:var(--text-light);line-height:1.7;margin-top:12px">
+            ⚠️ وجود حالتين في العائلة (الأم والخالة)<br>
+            🧬 احتمال طفرة BRCA1/BRCA2 مرتفع<br>
+            📋 يُنصح بفحص جيني عاجل
+          </p>
+        </div>
+      </div>
+      <div class="dash-card">
+        <h4 style="color:#2563EB">سرطان القولون الوراثي</h4>
+        <div class="risk-bars">
+          <div class="risk-bar-item">
+            <label>درجة الخطورة: <strong style="color:#F97316">55%</strong></label>
+            <div class="risk-bar-track"><div class="risk-bar-fill" style="width:55%;background:linear-gradient(90deg,#FBBF24,#F97316)"></div></div>
+          </div>
+          <p style="font-size:13px;color:var(--text-light);line-height:1.7;margin-top:12px">
+            ⚠️ إصابة الجد بسرطان القولون<br>
+            🔬 احتمال متلازمة لينش<br>
+            📋 يُنصح بمنظار قولون مبكر
+          </p>
+        </div>
+      </div>
+      <div class="dash-card">
+        <h4 style="color:#059669">سرطان الغدة الدرقية</h4>
+        <div class="risk-bars">
+          <div class="risk-bar-item">
+            <label>درجة الخطورة: <strong style="color:#10B981">15%</strong></label>
+            <div class="risk-bar-track"><div class="risk-bar-fill" style="width:15%;background:linear-gradient(90deg,#6EE7B7,#10B981)"></div></div>
+          </div>
+          <p style="font-size:13px;color:var(--text-light);line-height:1.7;margin-top:12px">
+            ✅ لا توجد حالات عائلية مسجلة<br>
+            📊 المعدل أقل من المتوسط الوطني<br>
+            📋 فحص دوري روتيني كافٍ
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="dash-card" style="margin-top:24px;background:var(--primary-light);border:2px solid var(--primary)">
+      <h4 style="color:var(--primary-dark)">📋 التوصيات المخصصة بناءً على إرشادات NCCN وبروتوكولات وزارة الصحة</h4>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">
+        <div style="background:#fff;padding:16px;border-radius:10px">
+          <strong style="color:#DB2777">🔬 فحص جيني BRCA</strong>
+          <p style="font-size:13px;color:var(--text-light);margin-top:4px">يُنصح بشدة - الأولوية القصوى</p>
+        </div>
+        <div style="background:#fff;padding:16px;border-radius:10px">
+          <strong style="color:#DB2777">🏥 ماموغرام + MRI</strong>
+          <p style="font-size:13px;color:var(--text-light);margin-top:4px">كل 6 أشهر بالتناوب بدءاً من الآن</p>
+        </div>
+        <div style="background:#fff;padding:16px;border-radius:10px">
+          <strong style="color:#2563EB">🔍 منظار القولون</strong>
+          <p style="font-size:13px;color:var(--text-light);margin-top:4px">بدءاً من سن 40 (أو 10 سنوات قبل عمر تشخيص الجد)</p>
+        </div>
+        <div style="background:#fff;padding:16px;border-radius:10px">
+          <strong style="color:#059669">🩺 فحص الغدة الدرقية</strong>
+          <p style="font-size:13px;color:var(--text-light);margin-top:4px">فحص سريري سنوي روتيني</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE: ALERTS ==================== -->
+<div id="page-alerts" class="page">
+  <div class="section">
+    <h2 class="section-title"><span>🔔</span> نظام التنبيهات والمتابعة</h2>
+    <div style="max-width:700px;margin:0 auto">
+      <div class="alert-item" style="border-right:4px solid #EF4444">
+        <div class="alert-icon" style="background:#FEE2E2;color:#EF4444">🚨</div>
+        <div class="alert-content">
+          <h5>تنبيه عاجل: فحص جيني BRCA مطلوب</h5>
+          <p>بناءً على إصابة الأم والخالة بسرطان الثدي، يُنصح بإجراء فحص جيني في أقرب وقت</p>
+        </div>
+        <span class="alert-badge" style="background:#FEE2E2;color:#EF4444">عاجل</span>
+      </div>
+      <div class="alert-item" style="border-right:4px solid #F97316">
+        <div class="alert-icon" style="background:#FFF7ED;color:#F97316">📅</div>
+        <div class="alert-content">
+          <h5>موعد الماموغرام السنوي</h5>
+          <p>يحين موعد فحص الماموغرام خلال 15 يوم - مستشفى الملك فهد</p>
+        </div>
+        <span class="alert-badge" style="background:#FFF7ED;color:#F97316">قريباً</span>
+      </div>
+      <div class="alert-item" style="border-right:4px solid #2563EB">
+        <div class="alert-icon" style="background:#DBEAFE;color:#2563EB">👩</div>
+        <div class="alert-content">
+          <h5>تنبيه لأفراد العائلة: الأخت سارة</h5>
+          <p>سارة (38 سنة) وصلت لسن الفحص الموصى به - يُنصح ببدء برنامج المتابعة</p>
+        </div>
+        <span class="alert-badge" style="background:#DBEAFE;color:#2563EB">عائلي</span>
+      </div>
+      <div class="alert-item" style="border-right:4px solid #10B981">
+        <div class="alert-icon" style="background:#D1FAE5;color:#10B981">✅</div>
+        <div class="alert-content">
+          <h5>تم إكمال فحص الغدة الدرقية</h5>
+          <p>النتائج طبيعية - الفحص القادم بعد 12 شهر</p>
+        </div>
+        <span class="alert-badge" style="background:#D1FAE5;color:#10B981">مكتمل</span>
+      </div>
+      <div class="alert-item" style="border-right:4px solid #8B5CF6">
+        <div class="alert-icon" style="background:#EDE9FE;color:#8B5CF6">📊</div>
+        <div class="alert-content">
+          <h5>تحديث الإرشادات</h5>
+          <p>تم تحديث بروتوكولات وزارة الصحة للكشف المبكر عن سرطان الثدي - مراجعة التوصيات</p>
+        </div>
+        <span class="alert-badge" style="background:#EDE9FE;color:#8B5CF6">تحديث</span>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ==================== PAGE: DASHBOARD ==================== -->
+<div id="page-dashboard" class="page">
+  <div class="section">
+    <h2 class="section-title"><span>📈</span> لوحة المعلومات والإحصائيات</h2>
+    <div class="dash-grid">
+      <div class="dash-card">
+        <h4>مقارنة مستوى الخطورة مع المعدلات الوطنية</h4>
+        <canvas id="chartCompare" height="220"></canvas>
+      </div>
+      <div class="dash-card">
+        <h4>توزيع المخاطر حسب النوع</h4>
+        <canvas id="chartPie" height="220"></canvas>
+      </div>
+    </div>
+    <div class="dash-grid" style="margin-top:20px;grid-template-columns:1fr 1fr 1fr">
+      <div class="dash-card" style="text-align:center">
+        <div style="font-size:36px;margin-bottom:8px">🏥</div>
+        <h3 style="font-size:28px;font-weight:900;color:var(--primary)">3</h3>
+        <p style="font-size:13px;color:var(--text-light)">فحوصات مطلوبة</p>
+      </div>
+      <div class="dash-card" style="text-align:center">
+        <div style="font-size:36px;margin-bottom:8px">👨‍👩‍👧‍👦</div>
+        <h3 style="font-size:28px;font-weight:900;color:var(--accent)">5</h3>
+        <p style="font-size:13px;color:var(--text-light)">أفراد عائلة مسجلين</p>
+      </div>
+      <div class="dash-card" style="text-align:center">
+        <div style="font-size:36px;margin-bottom:8px">🔔</div>
+        <h3 style="font-size:28px;font-weight:900;color:var(--danger)">2</h3>
+        <p style="font-size:13px;color:var(--text-light)">تنبيهات نشطة</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE: AGENTS DIAGRAM ==================== -->
+<div id="page-agents" class="page">
+  <div class="section">
+    <h2 class="section-title"><span>🤖</span> دايكرام الوكلاء الأذكياء في منصة شجرة الوقاية</h2>
+    <p style="color:var(--text-light);margin-bottom:24px;font-size:15px;line-height:1.8">يوضح هذا الدايكرام جميع الوكلاء الأذكياء (AI Agents) العاملين في المنصة وكيفية تواصلهم وتنسيقهم لتقديم خدمة متكاملة</p>
+
+    <div class="tree-container" style="min-height:auto;padding:20px">
+      <svg viewBox="0 0 1000 750" style="width:100%;max-width:1000px">
+        <!-- Title -->
+        <text x="500" y="35" text-anchor="middle" fill="#0F766E" font-size="20" font-weight="800" font-family="Cairo">بنية الوكلاء الأذكياء - شجرة الوقاية</text>
+
+        <!-- ===== CENTRAL ORCHESTRATOR ===== -->
+        <rect x="370" y="60" width="260" height="80" rx="18" fill="url(#gradMain)" stroke="#0F766E" stroke-width="3"/>
+        <text x="500" y="92" text-anchor="middle" fill="#fff" font-size="16" font-weight="800" font-family="Cairo">🧠 وكيل التنسيق الرئيسي</text>
+        <text x="500" y="115" text-anchor="middle" fill="rgba(255,255,255,.85)" font-size="12" font-weight="600" font-family="Cairo">Orchestrator Agent</text>
+        <text x="500" y="132" text-anchor="middle" fill="rgba(255,255,255,.7)" font-size="10" font-family="Cairo">إدارة سير العمل والتنسيق بين الوكلاء</text>
+
+        <!-- Lines from orchestrator -->
+        <line x1="420" y1="140" x2="150" y2="210" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6"/>
+        <line x1="460" y1="140" x2="350" y2="210" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6"/>
+        <line x1="500" y1="140" x2="500" y2="210" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6"/>
+        <line x1="540" y1="140" x2="650" y2="210" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6"/>
+        <line x1="580" y1="140" x2="850" y2="210" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6"/>
+
+        <!-- ===== AGENT 1: Data Collection ===== -->
+        <rect x="50" y="210" width="200" height="90" rx="14" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+        <text x="150" y="240" text-anchor="middle" fill="#1E40AF" font-size="14" font-weight="700" font-family="Cairo">📋 وكيل جمع البيانات</text>
+        <text x="150" y="260" text-anchor="middle" fill="#3B82F6" font-size="11" font-weight="600" font-family="Cairo">Data Collection Agent</text>
+        <text x="150" y="280" text-anchor="middle" fill="#64748B" font-size="9.5" font-family="Cairo">جمع التاريخ العائلي المرضي</text>
+        <text x="150" y="293" text-anchor="middle" fill="#64748B" font-size="9.5" font-family="Cairo">وتحويله لبيانات مهيكلة</text>
+
+        <!-- ===== AGENT 2: Pedigree Builder ===== -->
+        <rect x="260" y="210" width="200" height="90" rx="14" fill="#F0FDF4" stroke="#22C55E" stroke-width="2"/>
+        <text x="360" y="240" text-anchor="middle" fill="#166534" font-size="14" font-weight="700" font-family="Cairo">🌳 وكيل بناء الشجرة</text>
+        <text x="360" y="260" text-anchor="middle" fill="#22C55E" font-size="11" font-weight="600" font-family="Cairo">Pedigree Builder Agent</text>
+        <text x="360" y="280" text-anchor="middle" fill="#64748B" font-size="9.5" font-family="Cairo">إنشاء شجرة العائلة الرقمية</text>
+        <text x="360" y="293" text-anchor="middle" fill="#64748B" font-size="9.5" font-family="Cairo">وتحديد أنماط الإصابة</text>
+
+        <!-- ===== AGENT 3: Risk Analysis ===== -->
+        <rect x="480" y="210" width="200" height="90" rx="14" fill="#FEF2F2" stroke="#EF4444" stroke-width="2"/>
+        <text x="580" y="240" text-anchor="middle" fill="#991B1B" font-size="14" font-weight="700" font-family="Cairo">🔬 وكيل تحليل المخاطر</text>
+        <text x="580" y="260" text-anchor="middle" fill="#EF4444" font-size="11" font-weight="600" font-family="Cairo">Risk Analysis Agent</text>
+        <text x="580" y="280" text-anchor="middle" fill="#64748B" font-size="9.5" font-family="Cairo">تقييم احتمالية السرطان الوراثي</text>
+        <text x="580" y="293" text-anchor="middle" fill="#64748B" font-size="9.5" font-family="Cairo">باستخدام ML وبيانات SCR</text>
+
+        <!-- ===== AGENT 4: Recommendations ===== -->
+        <rect x="700" y="210" width="200" height="90" rx="14" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+        <text x="800" y="240" text-anchor="middle" fill="#92400E" font-size="14" font-weight="700" font-family="Cairo">📋 وكيل التوصيات</text>
+        <text x="800" y="260" text-anchor="middle" fill="#F59E0B" font-size="11" font-weight="600" font-family="Cairo">Recommendation Agent</text>
+        <text x="800" y="280" text-anchor="middle" fill="#64748B" font-size="9.5" font-family="Cairo">توليد توصيات فحص مخصصة</text>
+        <text x="800" y="293" text-anchor="middle" fill="#64748B" font-size="9.5" font-family="Cairo">وفق إرشادات NCCN ووزارة الصحة</text>
+
+        <!-- ===== LAYER 2 ===== -->
+        <!-- Lines -->
+        <line x1="150" y1="300" x2="150" y2="380" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6"/>
+        <line x1="500" y1="300" x2="350" y2="380" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6"/>
+        <line x1="580" y1="300" x2="650" y2="380" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6"/>
+
+        <!-- ===== AGENT 5: Alert System ===== -->
+        <rect x="50" y="380" width="200" height="90" rx="14" fill="#FDF4FF" stroke="#A855F7" stroke-width="2"/>
+        <text x="150" y="410" text-anchor="middle" fill="#6B21A8" font-size="14" font-weight="700" font-family="Cairo">🔔 وكيل التنبيهات</text>
+        <text x="150" y="430" text-anchor="middle" fill="#A855F7" font-size="11" font-weight="600" font-family="Cairo">Alert & Notification Agent</text>
+        <text x="150" y="450" text-anchor="middle" fill="#64748B" font-size="9.5" font-family="Cairo">إرسال تنبيهات ذكية للمستخدم</text>
+        <text x="150" y="463" text-anchor="middle" fill="#64748B" font-size="9.5" font-family="Cairo">وأفراد العائلة المعرضين للخطر</text>
+
+        <!-- ===== AGENT 6: Data Integration ===== -->
+        <rect x="270" y="380" width="200" height="90" rx="14" fill="#FFF1F2" stroke="#FB7185" stroke-width="2"/>
+        <text x="370" y="410" text-anchor="middle" fill="#9F1239" font-size="14" font-weight="700" font-family="Cairo">🔗 وكيل تكامل البيانات</text>
+        <text x="370" y="430" text-anchor="middle" fill="#FB7185" font-size="11" font-weight="600" font-family="Cairo">Data Integration Agent</text>
+        <text x="370" y="450" text-anchor="middle" fill="#64748B" font-size="9.5" font-family="Cairo">ربط بيانات GASTAT والسجل</text>
+        <text x="370" y="463" text-anchor="middle" fill="#64748B" font-size="9.5" font-family="Cairo">السعودي للأورام ووزارة الصحة</text>
+
+        <!-- ===== AGENT 7: Reporting ===== -->
+        <rect x="550" y="380" width="200" height="90" rx="14" fill="#ECFDF5" stroke="#34D399" stroke-width="2"/>
+        <text x="650" y="410" text-anchor="middle" fill="#065F46" font-size="14" font-weight="700" font-family="Cairo">📊 وكيل التقارير</text>
+        <text x="650" y="430" text-anchor="middle" fill="#34D399" font-size="11" font-weight="600" font-family="Cairo">Reporting & Analytics Agent</text>
+        <text x="650" y="450" text-anchor="middle" fill="#64748B" font-size="9.5" font-family="Cairo">إنشاء تقارير ولوحات معلومات</text>
+        <text x="650" y="463" text-anchor="middle" fill="#64748B" font-size="9.5" font-family="Cairo">ومقارنة مع المعدلات الوطنية</text>
+
+        <!-- ===== DATA SOURCES ===== -->
+        <line x1="370" y1="470" x2="370" y2="520" stroke="#CBD5E1" stroke-width="2"/>
+        <line x1="150" y1="470" x2="150" y2="520" stroke="#CBD5E1" stroke-width="2"/>
+        <line x1="650" y1="470" x2="650" y2="520" stroke="#CBD5E1" stroke-width="2"/>
+
+        <rect x="50" y="530" width="900" height="90" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4"/>
+        <text x="500" y="558" text-anchor="middle" fill="#475569" font-size="15" font-weight="700" font-family="Cairo">🗃️ طبقة مصادر البيانات السعودية</text>
+        <rect x="80" y="575" width="140" height="35" rx="8" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1.5"/>
+        <text x="150" y="597" text-anchor="middle" fill="#1E40AF" font-size="11" font-weight="600" font-family="Cairo">السجل السعودي للأورام</text>
+
+        <rect x="240" y="575" width="120" height="35" rx="8" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1.5"/>
+        <text x="300" y="597" text-anchor="middle" fill="#92400E" font-size="11" font-weight="600" font-family="Cairo">GASTAT</text>
+
+        <rect x="380" y="575" width="120" height="35" rx="8" fill="#D1FAE5" stroke="#6EE7B7" stroke-width="1.5"/>
+        <text x="440" y="597" text-anchor="middle" fill="#065F46" font-size="11" font-weight="600" font-family="Cairo">وزارة الصحة</text>
+
+        <rect x="520" y="575" width="100" height="35" rx="8" fill="#FCE7F3" stroke="#F9A8D4" stroke-width="1.5"/>
+        <text x="570" y="597" text-anchor="middle" fill="#9D174D" font-size="11" font-weight="600" font-family="Cairo">NHIC</text>
+
+        <rect x="640" y="575" width="140" height="35" rx="8" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="1.5"/>
+        <text x="710" y="597" text-anchor="middle" fill="#5B21B6" font-size="11" font-weight="600" font-family="Cairo">البيانات المفتوحة</text>
+
+        <!-- ===== USER at bottom ===== -->
+        <line x1="500" y1="620" x2="500" y2="660" stroke="#0D9488" stroke-width="2.5"/>
+        <rect x="380" y="665" width="240" height="60" rx="16" fill="#0D9488" stroke="#0F766E" stroke-width="2"/>
+        <text x="500" y="693" text-anchor="middle" fill="#fff" font-size="15" font-weight="800" font-family="Cairo">👤 المستخدم / المريض</text>
+        <text x="500" y="714" text-anchor="middle" fill="rgba(255,255,255,.8)" font-size="11" font-family="Cairo">واجهة التطبيق التفاعلية</text>
+
+        <!-- Arrow markers -->
+        <defs>
+          <linearGradient id="gradMain" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#0F766E"/>
+            <stop offset="100%" style="stop-color:#14B8A6"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- Agent Details Cards -->
+    <h3 style="font-size:20px;font-weight:700;margin:32px 0 16px;color:var(--primary-dark)">تفاصيل كل وكيل ذكي:</h3>
+    <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+      <div class="feature-card" style="border-right-color:#3B82F6">
+        <h4 style="color:#1E40AF">📋 1. وكيل جمع البيانات</h4>
+        <p><strong>المهمة:</strong> جمع التاريخ العائلي المرضي عبر واجهة تفاعلية ذكية</p>
+        <p style="margin-top:6px"><strong>التقنية:</strong> NLP + Smart Forms</p>
+        <p style="margin-top:6px"><strong>المدخلات:</strong> بيانات المستخدم الشخصية والعائلية</p>
+        <p style="margin-top:6px"><strong>المخرجات:</strong> بيانات مهيكلة جاهزة للتحليل</p>
+      </div>
+      <div class="feature-card" style="border-right-color:#22C55E">
+        <h4 style="color:#166534">🌳 2. وكيل بناء الشجرة</h4>
+        <p><strong>المهمة:</strong> إنشاء شجرة عائلة رقمية تفاعلية مع تحديد أنماط الإصابة</p>
+        <p style="margin-top:6px"><strong>التقنية:</strong> Graph Algorithms + Visualization</p>
+        <p style="margin-top:6px"><strong>المدخلات:</strong> البيانات المهيكلة من وكيل الجمع</p>
+        <p style="margin-top:6px"><strong>المخرجات:</strong> شجرة عائلة رقمية مرئية</p>
+      </div>
+      <div class="feature-card" style="border-right-color:#EF4444">
+        <h4 style="color:#991B1B">🔬 3. وكيل تحليل المخاطر</h4>
+        <p><strong>المهمة:</strong> تقييم احتمالية الإصابة بالسرطانات الوراثية الثلاثة</p>
+        <p style="margin-top:6px"><strong>التقنية:</strong> ML Models (TensorFlow/PyTorch)</p>
+        <p style="margin-top:6px"><strong>النماذج:</strong> Breast Risk + Colorectal Risk + Thyroid Risk + Ensemble</p>
+        <p style="margin-top:6px"><strong>المخرجات:</strong> درجة خطورة لكل نوع سرطان</p>
+      </div>
+      <div class="feature-card" style="border-right-color:#F59E0B">
+        <h4 style="color:#92400E">📋 4. وكيل التوصيات</h4>
+        <p><strong>المهمة:</strong> توليد توصيات فحص مخصصة وفق الإرشادات المعتمدة</p>
+        <p style="margin-top:6px"><strong>التقنية:</strong> Rule Engine + Knowledge Base</p>
+        <p style="margin-top:6px"><strong>المرجعية:</strong> NCCN + بروتوكولات وزارة الصحة السعودية</p>
+        <p style="margin-top:6px"><strong>المخرجات:</strong> خطة فحص مخصصة بجدول زمني</p>
+      </div>
+      <div class="feature-card" style="border-right-color:#A855F7">
+        <h4 style="color:#6B21A8">🔔 5. وكيل التنبيهات</h4>
+        <p><strong>المهمة:</strong> إرسال تنبيهات استباقية ذكية للمستخدم وأفراد العائلة</p>
+        <p style="margin-top:6px"><strong>التقنية:</strong> Event-Driven + Scheduling (Celery)</p>
+        <p style="margin-top:6px"><strong>الأنواع:</strong> مواعيد فحص، تنبيهات عمرية، تحديثات إرشادات</p>
+        <p style="margin-top:6px"><strong>المخرجات:</strong> إشعارات فورية ومجدولة</p>
+      </div>
+      <div class="feature-card" style="border-right-color:#FB7185">
+        <h4 style="color:#9F1239">🔗 6. وكيل تكامل البيانات</h4>
+        <p><strong>المهمة:</strong> ربط وتحديث البيانات من المصادر السعودية المتعددة</p>
+        <p style="margin-top:6px"><strong>التقنية:</strong> API Integration + ETL Pipeline</p>
+        <p style="margin-top:6px"><strong>المصادر:</strong> GASTAT, SCR, MOH, NHIC, Open Data Portal</p>
+        <p style="margin-top:6px"><strong>المخرجات:</strong> بيانات محدثة ومتكاملة</p>
+      </div>
+      <div class="feature-card" style="border-right-color:#34D399">
+        <h4 style="color:#065F46">📊 7. وكيل التقارير</h4>
+        <p><strong>المهمة:</strong> إنشاء تقارير تفصيلية ولوحات معلومات تفاعلية</p>
+        <p style="margin-top:6px"><strong>التقنية:</strong> Data Visualization + Analytics Engine</p>
+        <p style="margin-top:6px"><strong>المخرجات:</strong> لوحات معلومات، تقارير PDF، مقارنات وطنية</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- === ANALYSIS MODAL === -->
+<div class="modal-overlay" id="analysisModal">
+  <div class="modal">
+    <h3>🤖 جاري التحليل بالذكاء الاصطناعي...</h3>
+    <div id="analysisSteps" style="margin-top:16px">
+      <div class="analysis-step" style="padding:8px 0;font-size:14px;color:var(--text-light)">
+        <span id="as1">⏳</span> تجميع البيانات العائلية...
+      </div>
+      <div class="analysis-step" style="padding:8px 0;font-size:14px;color:var(--text-light)">
+        <span id="as2">⏳</span> ربط مع بيانات السجل السعودي للأورام...
+      </div>
+      <div class="analysis-step" style="padding:8px 0;font-size:14px;color:var(--text-light)">
+        <span id="as3">⏳</span> تشغيل نموذج تقييم سرطان الثدي...
+      </div>
+      <div class="analysis-step" style="padding:8px 0;font-size:14px;color:var(--text-light)">
+        <span id="as4">⏳</span> تشغيل نموذج تقييم سرطان القولون...
+      </div>
+      <div class="analysis-step" style="padding:8px 0;font-size:14px;color:var(--text-light)">
+        <span id="as5">⏳</span> تشغيل نموذج تقييم سرطان الغدة الدرقية...
+      </div>
+      <div class="analysis-step" style="padding:8px 0;font-size:14px;color:var(--text-light)">
+        <span id="as6">⏳</span> حساب درجة الخطورة الإجمالية...
+      </div>
+      <div class="analysis-step" style="padding:8px 0;font-size:14px;color:var(--text-light)">
+        <span id="as7">⏳</span> توليد التوصيات المخصصة...
+      </div>
+    </div>
+    <div style="margin-top:16px;height:6px;background:#E2E8F0;border-radius:3px;overflow:hidden">
+      <div id="analysisBar" style="width:0%;height:100%;background:var(--primary);border-radius:3px;transition:width .5s"></div>
+    </div>
+  </div>
+</div>
+
+<!-- === FOOTER === -->
+<div class="footer">
+  <strong>شجرة الوقاية</strong> - فريق جينوم الأمان | هاكثون الابتكار في البيانات 2026<br>
+  جميع الحقوق محفوظة &copy; 2026 | الهيئة العامة للإحصاء
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+// === Navigation ===
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  window.scrollTo(0, 0);
+
+  if (id === 'dashboard') initCharts();
+}
+
+// === Form Steps ===
+function goStep(n) {
+  document.querySelectorAll('[id^="step"]').forEach(s => s.style.display = 'none');
+  document.getElementById('step' + n).style.display = 'block';
+
+  for (let i = 1; i <= 3; i++) {
+    const dot = document.getElementById('sdot' + i);
+    dot.className = 'step-dot';
+    if (i < n) dot.classList.add('done');
+    if (i === n) dot.classList.add('active');
+    if (i < 3) {
+      const line = document.getElementById('sline' + i);
+      line.className = 'step-line';
+      if (i < n) line.classList.add('done');
+    }
+  }
+}
+
+// === Add Family Member ===
+function addMember() {
+  const div = document.createElement('div');
+  div.className = 'member-card';
+  div.style.borderRight = '3px solid var(--primary)';
+  div.innerHTML = `
+    <div class="member-avatar" style="background:var(--primary-light);color:var(--primary)">👤</div>
+    <div class="member-info">
+      <h5>فرد جديد - اضغط للتعديل</h5>
+      <p>اختر نوع القرابة ونوع السرطان وعمر التشخيص</p>
+    </div>
+    <span class="tag" style="background:#E2E8F0;color:#64748B">جديد</span>
+  `;
+  document.getElementById('family-members').appendChild(div);
+}
+
+// === Analysis Animation ===
+function runAnalysis() {
+  const modal = document.getElementById('analysisModal');
+  modal.classList.add('show');
+  const bar = document.getElementById('analysisBar');
+  const steps = ['as1','as2','as3','as4','as5','as6','as7'];
+  let i = 0;
+
+  function next() {
+    if (i < steps.length) {
+      document.getElementById(steps[i]).textContent = '✅';
+      i++;
+      bar.style.width = ((i / steps.length) * 100) + '%';
+      setTimeout(next, 600);
+    } else {
+      setTimeout(() => {
+        modal.classList.remove('show');
+        showPage('results');
+        // reset
+        steps.forEach(s => document.getElementById(s).textContent = '⏳');
+        bar.style.width = '0%';
+      }, 500);
+    }
+  }
+  setTimeout(next, 400);
+}
+
+// === Charts ===
+let chartsInit = false;
+function initCharts() {
+  if (chartsInit) return;
+  chartsInit = true;
+
+  // Bar chart
+  new Chart(document.getElementById('chartCompare'), {
+    type: 'bar',
+    data: {
+      labels: ['سرطان الثدي', 'سرطان القولون', 'سرطان الغدة الدرقية'],
+      datasets: [
+        { label: 'خطورتك', data: [85, 55, 15], backgroundColor: ['#F87171','#FBBF24','#6EE7B7'], borderRadius: 8 },
+        { label: 'المعدل الوطني', data: [25, 18, 12], backgroundColor: ['#FECACA','#FEF3C7','#D1FAE5'], borderRadius: 8 }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { labels: { font: { family: 'Cairo', size: 12 } } } },
+      scales: {
+        y: { beginAtZero: true, max: 100, ticks: { font: { family: 'Cairo' } } },
+        x: { ticks: { font: { family: 'Cairo', size: 11 } } }
+      }
+    }
+  });
+
+  // Pie chart
+  new Chart(document.getElementById('chartPie'), {
+    type: 'doughnut',
+    data: {
+      labels: ['سرطان الثدي', 'سرطان القولون', 'سرطان الغدة الدرقية'],
+      datasets: [{ data: [85, 55, 15], backgroundColor: ['#F87171','#FBBF24','#6EE7B7'], borderWidth: 3, borderColor: '#fff' }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { position: 'bottom', labels: { font: { family: 'Cairo', size: 12 }, padding: 16 } } }
+    }
+  });
+}
+</script>
+</body>
+</html>
